@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:hotel_db
+    driver-class-name: org.h2.Driver
+    username: hp
+    password:
+  h2:
+    console:
+      enabled: true
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data-test.sql
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
