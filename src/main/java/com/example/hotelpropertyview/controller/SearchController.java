@@ -8,15 +8,13 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/property-view/search")
@@ -34,19 +32,16 @@ public class SearchController {
             @ApiResponse(responseCode = "200", description = "Search completed successfully")
     })
     @GetMapping
-    @Transactional(readOnly = true)
-    public ResponseEntity<Page<HotelShortResponse>> search(
+    public ResponseEntity<List<HotelShortResponse>> search(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String brand,
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String country,
-            @RequestParam(required = false) String amenity,
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        HotelSearchRequest hotelSearchRequest = new HotelSearchRequest(name, brand, city, country, amenity);
+            @RequestParam(required = false, name = "amenities") String amenity) {
 
-        Pageable pageable = PageRequest.of(page, size);
+        HotelSearchRequest request =
+                new HotelSearchRequest(name, brand, city, country, amenity);
 
-        return ResponseEntity.ok(searchService.searchHotels(hotelSearchRequest, pageable));
+        return ResponseEntity.ok(searchService.searchHotels(request));
     }
 }

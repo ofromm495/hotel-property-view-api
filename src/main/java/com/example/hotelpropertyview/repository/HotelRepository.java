@@ -11,13 +11,22 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface HotelRepository extends JpaRepository<Hotel, UUID>, HotelRepositoryCustom {
+public interface HotelRepository extends JpaRepository<Hotel, Long>, HotelRepositoryCustom {
     @EntityGraph(attributePaths = {"address", "contacts"})
     @Query("SELECT h FROM Hotel h")
-    Page<Hotel> findAllWithDetails(Pageable pageable);
+    List<Hotel> findAllWithDetails();
+
+    @EntityGraph(attributePaths = {
+            "address",
+            "contacts",
+            "arrivalTime",
+            "amenities"
+    })
+    Optional<Hotel> findDetailedById(Long id);
 
     @Query("SELECT new com.example.hotelpropertyview.dto.HistogramEntry(h.brand, COUNT(h)) " +
             "FROM Hotel h WHERE h.brand IS NOT NULL GROUP BY h.brand")

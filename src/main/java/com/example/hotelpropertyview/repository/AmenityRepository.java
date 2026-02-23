@@ -8,6 +8,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Repository
-public interface AmenityRepository extends JpaRepository<Amenity, UUID> {
+public interface AmenityRepository extends JpaRepository<Amenity, Long> {
     Optional<Amenity> findByName(String name);
 }

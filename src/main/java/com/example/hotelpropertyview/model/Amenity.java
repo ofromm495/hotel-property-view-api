@@ -15,7 +15,6 @@ import lombok.AllArgsConstructor;
 
 import java.util.HashSet;
 import java.util.Set;
-import java.util.UUID;
 
 @Entity
 @Table(name = "amenities")
@@ -26,8 +25,8 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Amenity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(unique = true, nullable = false, length = 100)
     private String name;

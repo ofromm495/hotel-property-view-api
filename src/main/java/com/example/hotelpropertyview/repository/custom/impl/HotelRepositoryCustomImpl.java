@@ -5,11 +5,7 @@ import com.example.hotelpropertyview.model.Hotel;
 import com.example.hotelpropertyview.repository.custom.HotelRepositoryCustom;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import jakarta.persistence.TypedQuery;
 import jakarta.persistence.criteria.*;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
@@ -22,7 +18,7 @@ public class HotelRepositoryCustomImpl implements HotelRepositoryCustom {
     private EntityManager entityManager;
 
     @Override
-    public Page<Hotel> findByParams(HotelSearchRequest hotelSearchRequest, Pageable pageable) {
+    public List<Hotel> findByParams(HotelSearchRequest hotelSearchRequest) {
         CriteriaBuilder cb = entityManager.getCriteriaBuilder();
 
         CriteriaQuery<Hotel> query = cb.createQuery(Hotel.class);
@@ -34,20 +30,7 @@ public class HotelRepositoryCustomImpl implements HotelRepositoryCustom {
         Predicate[] predicates = buildPredicates(cb, root, hotelSearchRequest);
         query.where(predicates).distinct(true);
 
-        TypedQuery<Hotel> typedQuery = entityManager.createQuery(query);
-        typedQuery.setFirstResult((int) pageable.getOffset());
-        typedQuery.setMaxResults(pageable.getPageSize());
-
-        List<Hotel> resultList = typedQuery.getResultList();
-
-        CriteriaQuery<Long> countQuery = cb.createQuery(Long.class);
-        Root<Hotel> countRoot = countQuery.from(Hotel.class);
-
-        Predicate[] countPredicates = buildPredicates(cb, countRoot, hotelSearchRequest);
-        countQuery.select(cb.countDistinct(countRoot)).where(countPredicates);
-        Long total = entityManager.createQuery(countQuery).getSingleResult();
-
-        return new PageImpl<>(resultList, pageable, total);
+        return entityManager.createQuery(query).getResultList();
     }
 
     private Predicate[] buildPredicates(CriteriaBuilder cb, Root<Hotel> root, HotelSearchRequest request) {
@@ -57,16 +40,16 @@ public class HotelRepositoryCustomImpl implements HotelRepositoryCustom {
             predicates.add(cb.like(cb.lower(root.get("name")), "%" + request.name().toLowerCase() + "%"));
         }
         if (request.brand() != null && !request.brand().isBlank()) {
-            predicates.add(cb.equal(root.get("brand"), request.brand()));
+            predicates.add(cb.equal(cb.lower(root.get("brand")), request.brand().toLowerCase()));
         }
         if (request.city() != null && !request.city().isBlank()) {
-            predicates.add(cb.equal(root.get("address").get("city"), request.city()));
+            predicates.add(cb.equal(cb.lower(root.get("address").get("city")), request.city().toLowerCase()));
         }
         if (request.country() != null && !request.country().isBlank()) {
-            predicates.add(cb.equal(root.get("address").get("country"), request.country()));
+            predicates.add(cb.equal(cb.lower(root.get("address").get("country")), request.country().toLowerCase()));
         }
         if (request.amenity() != null && !request.amenity().isBlank()) {
-            predicates.add(cb.equal(root.join("amenities").get("name"), request.amenity()));
+            predicates.add(cb.equal(cb.lower(root.join("amenities").get("name")), request.amenity().toLowerCase()));
         }
 
         return predicates.toArray(new Predicate[0]);

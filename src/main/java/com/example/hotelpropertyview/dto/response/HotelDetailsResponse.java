@@ -1,10 +1,9 @@
 package com.example.hotelpropertyview.dto.response;
 
 import java.util.Set;
-import java.util.UUID;
 
 public record HotelDetailsResponse(
-        UUID id,
+        Long id,
         String name,
         String description,
         String brand,

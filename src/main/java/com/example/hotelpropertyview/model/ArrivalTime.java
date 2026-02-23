@@ -24,8 +24,8 @@ import java.util.UUID;
 @NoArgsConstructor
 public class ArrivalTime {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(name = "check_in", nullable = false)
     private LocalTime checkIn;

@@ -16,6 +16,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -27,16 +28,17 @@ public class HotelServiceImpl implements HotelService {
     private final AmenityRepository amenityRepository;
     private final HotelMapper hotelMapper;
 
-    @Transactional(readOnly = true)
     @Override
-    public Page<HotelShortResponse> getAllHotels(Pageable pageable) {
-        return hotelRepository.findAllWithDetails(pageable)
-                .map(hotelMapper::toHotelShortResponse);
+    public List<HotelShortResponse> getAllHotels() {
+        return hotelRepository.findAllWithDetails()
+                .stream()
+                .map(hotelMapper::toHotelShortResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)
     @Override
-    public HotelDetailsResponse getHotelById(UUID hotelId) {
+    public HotelDetailsResponse getHotelById(Long hotelId) {
         Hotel hotel = hotelRepository.findById(hotelId)
                 .orElseThrow(() -> new HotelNotFoundException("Hotel with this id not found " + hotelId));
 
@@ -52,7 +54,7 @@ public class HotelServiceImpl implements HotelService {
 
     @Transactional
     @Override
-    public void addAmenities(UUID hotelId, Set<String> amenitiesNames) {
+    public void addAmenities(Long hotelId, Set<String> amenitiesNames) {
         Hotel hotel = hotelRepository.findById(hotelId)
                 .orElseThrow(() -> new HotelNotFoundException("Hotel with this id not found " + hotelId));
 

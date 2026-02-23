@@ -1,6 +1,6 @@
 databaseChangeLog:
   - changeSet:
-      id: 20260213-1
+      id: 20260223-1
       author: hp
       changes:
         - createTable:
@@ -8,7 +8,8 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: UUID
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -43,7 +44,8 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: UUID
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -63,7 +65,8 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: UUID
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -81,7 +84,8 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: UUID
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -98,7 +102,7 @@ databaseChangeLog:
                   type: VARCHAR(100)
               - column:
                   name: address_id
-                  type: UUID
+                  type: BIGINT
                   constraints:
                     nullable: false
                     foreignKeyName: fk_hotel_address
@@ -106,7 +110,7 @@ databaseChangeLog:
                     referencedColumnNames: id
               - column:
                   name: contacts_id
-                  type: UUID
+                  type: BIGINT
                   constraints:
                     nullable: false
                     foreignKeyName: fk_hotel_contacts
@@ -114,7 +118,7 @@ databaseChangeLog:
                     referencedColumnNames: id
               - column:
                   name: arrival_time_id
-                  type: UUID
+                  type: BIGINT
                   constraints:
                     foreignKeyName: fk_hotel_arrival
                     referencedTableName: arrival_time
@@ -129,7 +133,8 @@ databaseChangeLog:
             columns:
               - column:
                   name: id
-                  type: UUID
+                  type: BIGINT
+                  autoIncrement: true
                   constraints:
                     primaryKey: true
                     nullable: false
@@ -145,7 +150,7 @@ databaseChangeLog:
             columns:
               - column:
                   name: hotel_id
-                  type: UUID
+                  type: BIGINT
                   constraints:
                     nullable: false
                     foreignKeyName: fk_ha_hotel
@@ -153,7 +158,7 @@ databaseChangeLog:
                     referencedColumnNames: id
               - column:
                   name: amenity_id
-                  type: UUID
+                  type: BIGINT
                   constraints:
                     nullable: false
                     foreignKeyName: fk_ha_amenity

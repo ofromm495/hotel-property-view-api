@@ -25,7 +25,11 @@ public class HotelMapper {
                 .brand(createHotelRequest.brand())
                 .address(addressMapper.toEntity(createHotelRequest.address()))
                 .contacts(contactMapper.toEntity(createHotelRequest.contacts()))
-                .arrivalTime(arrivalMapper.toEntity(createHotelRequest.arrivalTime()))
+                .arrivalTime(
+                        createHotelRequest.arrivalTime() != null
+                                ? arrivalMapper.toEntity(createHotelRequest.arrivalTime())
+                                : null
+                )
                 .build();
     }
 
@@ -47,7 +51,9 @@ public class HotelMapper {
                 hotel.getBrand(),
                 addressMapper.toResponse(hotel.getAddress()),
                 contactMapper.toResponse(hotel.getContacts()),
-                arrivalMapper.toResponse(hotel.getArrivalTime()),
+                hotel.getArrivalTime() != null
+                        ? arrivalMapper.toResponse(hotel.getArrivalTime())
+                        : null,
                 hotel.getAmenities()
                         .stream()
                         .map(Amenity::getName)

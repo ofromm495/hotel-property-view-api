@@ -12,7 +12,6 @@ import lombok.Builder;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
-import java.util.UUID;
 
 @Entity
 @Table(name = "contacts")
@@ -23,8 +22,8 @@ import java.util.UUID;
 @NoArgsConstructor
 public class Contacts {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     @Column(nullable = false, length = 50)
     private String phone;

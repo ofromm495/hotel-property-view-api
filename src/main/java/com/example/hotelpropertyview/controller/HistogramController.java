@@ -24,7 +24,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 @Tag(name = "Histogram")
 public class HistogramController {
-
     private final HistogramService histogramService;
 
     @Operation(

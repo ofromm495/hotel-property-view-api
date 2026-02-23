@@ -9,9 +9,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,7 +16,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
 import com.example.hotelpropertyview.dto.request.CreateHotelRequest;
 import com.example.hotelpropertyview.dto.response.HotelDetailsResponse;
 import com.example.hotelpropertyview.dto.response.HotelShortResponse;
@@ -28,15 +24,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 
+import java.util.List;
 import java.util.Set;
-import java.util.UUID;
 
 @RestController
 @RequestMapping("/property-view/hotels")
 @RequiredArgsConstructor
 @Tag(name = "Hotels")
 public class HotelController {
-
     private final HotelService hotelService;
 
     @Operation(
@@ -47,15 +42,8 @@ public class HotelController {
             @ApiResponse(responseCode = "200", description = "Hotels retrieved successfully")
     })
     @GetMapping
-    public ResponseEntity<Page<HotelShortResponse>> getAllHotels(
-            @Parameter(description = "Page number", example = "0")
-            @RequestParam(defaultValue = "0") int page,
-
-            @Parameter(description = "Page size", example = "10")
-            @RequestParam(defaultValue = "10") int size) {
-
-        Pageable pageable = PageRequest.of(page, size);
-        return ResponseEntity.ok(hotelService.getAllHotels(pageable));
+    public ResponseEntity<List<HotelShortResponse>> getAllHotels() {
+        return ResponseEntity.ok(hotelService.getAllHotels());
     }
 
     @Operation(
@@ -70,7 +58,7 @@ public class HotelController {
     })
     @GetMapping("/{id}")
     public ResponseEntity<HotelDetailsResponse> getHotelById(
-            @PathVariable UUID id) {
+            @PathVariable Long id) {
 
         return ResponseEntity.ok(hotelService.getHotelById(id));
     }
@@ -102,7 +90,7 @@ public class HotelController {
     })
     @PostMapping("/{id}/amenities")
     public ResponseEntity<Void> addAmenities(
-            @PathVariable UUID id,
+            @PathVariable Long id,
             @RequestBody Set<String> amenities) {
 
         hotelService.addAmenities(id, amenities);
